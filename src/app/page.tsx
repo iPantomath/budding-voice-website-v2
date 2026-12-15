@@ -317,7 +317,7 @@ export default function Home() {
           <div className="mt-12 grid gap-6 sm:grid-cols-3">
             {WHY_BV.map((item, index) => (
               <Reveal key={item.title} index={index}>
-                <Card padding="lg" className="h-full">
+                <Card padding="lg" hover={false} className="h-full">
                   <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-full bg-orange">
                     <span className="text-lg font-bold text-white">
                       {index + 1}
