@@ -9,6 +9,7 @@ export interface CoachCardProps {
   bio: string;
   specialisation?: string;
   image?: string;
+  imageClassName?: string;
   className?: string;
 }
 
@@ -23,7 +24,7 @@ const getInitials = (name: string) =>
     .toUpperCase();
 
 const CoachCard = React.forwardRef<HTMLDivElement, CoachCardProps>(
-  ({ name, role, bio, specialisation, image, className }, ref) => {
+  ({ name, role, bio, specialisation, image, imageClassName, className }, ref) => {
     return (
       <Card ref={ref} className={cn("flex flex-col", className)}>
         <div className="relative mb-6 flex h-48 w-full items-center justify-center overflow-hidden rounded-md bg-gradient-to-br from-orange/15 via-orange/10 to-orange/5">
@@ -33,7 +34,7 @@ const CoachCard = React.forwardRef<HTMLDivElement, CoachCardProps>(
               alt={name}
               fill
               sizes="(min-width: 1024px) 320px, 90vw"
-              className="object-cover"
+              className={cn("object-cover", imageClassName)}
             />
           ) : (
             <span

@@ -107,13 +107,6 @@ export default function RootLayout({
       lang="en"
       className={`${inter.variable} h-full scroll-smooth antialiased`}
     >
-      <head>
-        <meta charSet="utf-8" />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={generateStructuredData(organizationSchema)}
-        />
-      </head>
       <body className="flex min-h-screen flex-col font-sans-serif">
         <a
           href="#main-content"
@@ -126,6 +119,10 @@ export default function RootLayout({
           {children}
         </main>
         <Footer />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={generateStructuredData(organizationSchema)}
+        />
       </body>
     </html>
   );

@@ -74,8 +74,8 @@ export default function KaizenPage() {
         primaryCTAText="Book a Trial Class"
         secondaryCTAText="WhatsApp Us"
         image={{
-          src: "/images/programmes/kaizen-showcase.webp",
-          alt: "A young Kaizen student presenting on stage at a showcase",
+          src: "/images/programmes/kaizen-top.webp",
+          alt: "A young Kaizen student speaking to classmates during a Budding Voice class activity",
         }}
       />
 
@@ -133,7 +133,7 @@ export default function KaizenPage() {
                 label: "Class Size",
                 value: "Small Groups",
                 description:
-                  "Intimate class sizes (max 10–12) allow our coaches to support each child individually.",
+                  "Small class sizes (max 10–12) allow our coaches to support each child individually.",
               },
               {
                 label: "Activities",
@@ -143,7 +143,7 @@ export default function KaizenPage() {
               },
               {
                 label: "Showcase",
-                value: "Celebration Event",
+                value: "Celebration Day",
                 description:
                   "At the end of the programme, children share what they've learned in a fun showcase for parents.",
               },
