@@ -4,7 +4,13 @@ const nextConfig: NextConfig = {
   /* Image Optimization */
   images: {
     formats: ["image/avif", "image/webp"],
-    remotePatterns: [],
+    remotePatterns: [
+      {
+        protocol: "https",
+        hostname: "i.ytimg.com",
+        pathname: "/vi/**",
+      },
+    ],
   },
 
   /* Performance */

@@ -1,7 +1,7 @@
 import { Container, Section, SectionHeading, Button, Card, Reveal } from "@/components/ui";
 import { HeroSection } from "@/components/hero";
 import { CTASection } from "@/components/sections";
-import { TestimonialCard } from "@/components/cards";
+import { TestimonialCard, VideoTestimonialCard } from "@/components/cards";
 import { TESTIMONIALS, PROGRAMMES } from "@/constants/content";
 import {
   generatePageMetadata,
@@ -14,6 +14,9 @@ const TITLE = "Testimonials";
 const DESCRIPTION =
   "Read what parents and students say about Budding Voice programmes and how our Communication & Leadership Centre makes a difference.";
 const PATH = "/testimonials";
+
+/** Written testimonials are placeholders; set to true once real ones are ready. */
+const SHOW_WRITTEN_TESTIMONIALS = false;
 
 export const metadata = generatePageMetadata({
   title: TITLE,
@@ -59,21 +62,52 @@ export default function Testimonials() {
             />
           </div>
 
-          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {TESTIMONIALS.map((testimonial, index) => (
-              <Reveal key={testimonial.id} index={index} delay={0.05}>
-                <TestimonialCard
-                  quote={testimonial.quote}
-                  name={testimonial.author}
-                  role={testimonial.role}
-                  programme={testimonial.programme}
-                  type={testimonial.type}
-                  isPlaceholder={testimonial.isPlaceholder}
-                  className="h-full"
+          <div className="grid gap-6 lg:grid-cols-[2fr_3fr]">
+            <Reveal className="mx-auto w-full max-w-sm lg:max-w-none">
+              <VideoTestimonialCard
+                youtubeId="Hw67siNeg4Q"
+                name="Le Xuan's Mum"
+                role="Parent"
+                orientation="portrait"
+              />
+            </Reveal>
+            <div className="grid gap-6">
+              <Reveal index={1}>
+                <VideoTestimonialCard
+                  youtubeId="dd6M9EyjyKo"
+                  name="Kheshandra & Nandhana's Mum"
+                  role="Parent"
+                  orientation="landscape"
                 />
               </Reveal>
-            ))}
+              <Reveal index={2}>
+                <VideoTestimonialCard
+                  youtubeId="Fg-6HPHs3Q0"
+                  name="Pui Yinn & Pui Yann's Dad"
+                  role="Parent"
+                  orientation="landscape"
+                />
+              </Reveal>
+            </div>
           </div>
+
+          {SHOW_WRITTEN_TESTIMONIALS && (
+            <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+              {TESTIMONIALS.map((testimonial, index) => (
+                <Reveal key={testimonial.id} index={index} delay={0.05}>
+                  <TestimonialCard
+                    quote={testimonial.quote}
+                    name={testimonial.author}
+                    role={testimonial.role}
+                    programme={testimonial.programme}
+                    type={testimonial.type}
+                    isPlaceholder={testimonial.isPlaceholder}
+                    className="h-full"
+                  />
+                </Reveal>
+              ))}
+            </div>
+          )}
         </Container>
       </Section>
 
