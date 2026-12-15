@@ -10,7 +10,7 @@ import {
 import { HeroSection } from "@/components/hero";
 import { CTASection } from "@/components/sections";
 import { ProgrammeCard, TestimonialCard } from "@/components/cards";
-import { PhotoStrip } from "@/components/gallery";
+import { MediaCollage, type MediaCollageItem } from "@/components/gallery";
 import {
   generatePageMetadata,
   generateStructuredData,
@@ -49,36 +49,89 @@ const WHY_BV = [
   },
 ];
 
-const GALLERY_ITEMS = [
+const GALLERY_ITEMS: MediaCollageItem[] = [
   {
-    src: "/images/hero/homepage-hero.webp",
-    alt: "Students engaging in a Budding Voice classroom activity",
+    type: "video",
+    src: "/videos/gallery/class-moments-1.mp4",
+    poster: "/videos/gallery/class-moments-1-poster.webp",
+    alt: "Video of young learners drawing on paper during a Budding Voice class activity",
+    caption: "Creative expression",
+    layout: "feature",
+  },
+  {
+    type: "image",
+    src: "/images/gallery/gallery-coach-demo.webp",
+    alt: "A Budding Voice coach demonstrating an activity to a group of young learners seated in class",
+    caption: "Following the coach's lead",
+    layout: "tall",
+  },
+  {
+    type: "image",
+    src: "/images/gallery/learn-with-fun.webp",
+    alt: "A smiling student holding up a card during a lively Budding Voice class",
     caption: "Every class starts with energy",
   },
   {
-    src: "/images/gallery/gallery-coach-demo.webp",
-    alt: "A Budding Voice coach leading a hands-on activity with young learners",
+    type: "image",
+    src: "/images/gallery/what-happens-in-class-1.webp",
+    alt: "Young learners moving around the classroom in a coach-led activity",
     caption: "Coach-led, hands-on learning",
   },
   {
-    src: "/images/programmes/kaizen-activity.webp",
-    alt: "Young Kaizen learners in a floor circle activity",
-    caption: "Play-based confidence building",
-  },
-  {
-    src: "/images/gallery/gallery-teen-presenting.webp",
-    alt: "A teenage Apex student presenting to the class",
+    type: "image",
+    src: "/images/gallery/real-speaking-practice.webp",
+    alt: "A young student holding up a card while speaking to seated classmates",
     caption: "Real speaking practice",
+    layout: "tall",
   },
   {
-    src: "/images/programmes/kaizen-showcase.webp",
-    alt: "A young student presenting on stage at a Budding Voice showcase",
-    caption: "Showcase moments",
+    type: "image",
+    src: "/images/gallery/what-happens-in-class-3.webp",
+    alt: "Teenage students around a meeting table during a speaking session",
+    caption: "Teen discussion sessions",
+    layout: "wide",
   },
   {
-    src: "/images/gallery/gallery-group-achievement.webp",
-    alt: "A group of Budding Voice students and coaches celebrating together",
-    caption: "A community that celebrates growth",
+    type: "video",
+    src: "/videos/gallery/house-rules.mp4",
+    poster: "/videos/gallery/house-rules-poster.webp",
+    alt: "Video of a coach going through the class house rules with young learners",
+    caption: "Setting our house rules",
+    layout: "tall",
+  },
+  {
+    type: "image",
+    src: "/images/gallery/what-happens-in-class-5.webp",
+    alt: "A young student speaking in front of her seated classmates",
+    caption: "Speaking in front of peers",
+  },
+  {
+    type: "image",
+    src: "/images/gallery/what-happens-in-class-6.webp",
+    alt: "Students raising their hands to take part in a coach-led class",
+    caption: "Eager to participate",
+  },
+  {
+    type: "image",
+    src: "/images/gallery/what-happens-in-class-4.webp",
+    alt: "Young learners in a floor circle activity with a coach and puppets",
+    caption: "Play-based confidence building",
+    layout: "wide",
+  },
+  {
+    type: "video",
+    src: "/videos/gallery/class-moments-2.mp4",
+    poster: "/videos/gallery/class-moments-2-poster.webp",
+    alt: "Video of students, families and coaches gathered at a Budding Voice showcase with certificates",
+    caption: "Celebrating every milestone",
+    layout: "feature",
+  },
+  {
+    type: "image",
+    src: "/images/gallery/what-happens-in-class-2-top.webp",
+    alt: "Children working together on a feelings worksheet activity",
+    caption: "Exploring joy together",
+    layout: "wide",
   },
 ];
 
@@ -102,8 +155,8 @@ export default function Home() {
         headline="Discover Their Voice. Unleash Their Potential."
         supportingText="Every child has ideas worth sharing. At Budding Voice, we help children and teenagers develop confidence, communication and leadership through engaging, experiential learning."
         image={{
-          src: "/images/hero/homepage-hero.webp",
-          alt: "Students engaging in a Budding Voice classroom activity",
+          src: "/images/hero/main-page-top.webp",
+          alt: "A Budding Voice coach guiding a young student through a one-to-one speaking activity",
         }}
       />
 
@@ -206,7 +259,7 @@ export default function Home() {
           />
 
           <div className="mt-12">
-            <PhotoStrip items={GALLERY_ITEMS} />
+            <MediaCollage items={GALLERY_ITEMS} />
           </div>
         </Container>
       </Section>

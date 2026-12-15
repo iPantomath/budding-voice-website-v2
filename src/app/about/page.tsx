@@ -217,6 +217,7 @@ export default function About() {
                 bio="Alfred brings years of experience in youth development and communication training. His passion is helping learners discover their unique voice and build genuine confidence."
                 specialisation="Leadership Development, Youth Empowerment"
                 image="/images/coaches/coach-alfred.webp"
+                imageClassName="object-[center_20%]"
               />
             </Reveal>
             <Reveal index={1}>
@@ -226,6 +227,7 @@ export default function About() {
                 bio="Bryan specialises in working with younger learners aged 4–7. He creates fun, engaging activities that help children build confidence through play and exploration."
                 specialisation="Early Childhood Development, Play-Based Learning"
                 image="/images/coaches/coach-bryan.webp"
+                imageClassName="object-[center_20%]"
               />
             </Reveal>
             <Reveal index={2}>
