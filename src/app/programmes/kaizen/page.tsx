@@ -104,8 +104,8 @@ export default function KaizenPage() {
         <Container>
           <div className="relative aspect-[16/9] w-full overflow-hidden rounded-2xl sm:aspect-[21/9]">
             <Image
-              src="/images/programmes/kaizen-activity.webp"
-              alt="Young Kaizen learners in a floor circle activity"
+              src="/images/programmes/kaizen-middle-section.webp"
+              alt="Young Kaizen learners working together on a feelings worksheet at their class table"
               fill
               sizes="100vw"
               className="object-cover"
