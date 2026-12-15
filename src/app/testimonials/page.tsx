@@ -63,7 +63,7 @@ export default function Testimonials() {
           </div>
 
           <div className="grid gap-6 lg:grid-cols-[2fr_3fr]">
-            <Reveal className="mx-auto w-full max-w-sm lg:max-w-none">
+            <Reveal className="mx-auto w-full max-w-96 lg:max-w-none">
               <VideoTestimonialCard
                 youtubeId="Hw67siNeg4Q"
                 name="Le Xuan's Mum"
