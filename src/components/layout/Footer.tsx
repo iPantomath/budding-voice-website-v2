@@ -3,6 +3,13 @@ import Image from "next/image";
 import Link from "next/link";
 import { Mail, Phone, MapPin } from "lucide-react";
 import { cn } from "@/utils/cn";
+import { CONTACT_INFO } from "@/constants/contact";
+
+const CONTACT_LINK_CLASSES = cn(
+  "inline-flex items-center gap-2 text-sm text-text-secondary",
+  "transition-colors duration-200 hover:text-orange",
+  "focus:outline-none focus:ring-2 focus:ring-orange focus:ring-offset-2 rounded px-1"
+);
 
 type FooterProps = React.HTMLAttributes<HTMLElement>;
 
@@ -111,35 +118,33 @@ const Footer = React.forwardRef<HTMLElement, FooterProps>(
               <ul className="space-y-3">
                 <li>
                   <a
-                    href="mailto:contact@budding-voice.com"
-                    className={cn(
-                      "inline-flex items-center gap-2 text-sm text-text-secondary",
-                      "transition-colors duration-200 hover:text-orange",
-                      "focus:outline-none focus:ring-2 focus:ring-orange focus:ring-offset-2 rounded px-1"
-                    )}
+                    href={`mailto:${CONTACT_INFO.email}`}
+                    className={CONTACT_LINK_CLASSES}
                   >
-                    <Mail className="h-4 w-4" />
-                    contact@budding-voice.com
+                    <Mail className="h-4 w-4" aria-hidden="true" />
+                    {CONTACT_INFO.email}
                   </a>
                 </li>
                 <li>
                   <a
-                    href="tel:+60123456789"
-                    className={cn(
-                      "inline-flex items-center gap-2 text-sm text-text-secondary",
-                      "transition-colors duration-200 hover:text-orange",
-                      "focus:outline-none focus:ring-2 focus:ring-orange focus:ring-offset-2 rounded px-1"
-                    )}
+                    href={CONTACT_INFO.phoneHref}
+                    className={CONTACT_LINK_CLASSES}
                   >
-                    <Phone className="h-4 w-4" />
-                    +60 1 2345 6789
+                    <Phone className="h-4 w-4" aria-hidden="true" />
+                    {CONTACT_INFO.whatsappNumber}
                   </a>
                 </li>
-                <li className="flex items-start gap-2">
-                  <MapPin className="h-4 w-4 flex-shrink-0 text-text-secondary" />
-                  <span className="text-sm text-text-secondary">
+                <li>
+                  <a
+                    href={CONTACT_INFO.location.googleMaps}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Malaysia — open Budding Voice location in Google Maps (opens in a new tab)"
+                    className={CONTACT_LINK_CLASSES}
+                  >
+                    <MapPin className="h-4 w-4 flex-shrink-0" aria-hidden="true" />
                     Malaysia
-                  </span>
+                  </a>
                 </li>
               </ul>
             </div>
