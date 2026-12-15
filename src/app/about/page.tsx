@@ -15,6 +15,11 @@ const DESCRIPTION =
   "Learn about Budding Voice's mission, vision and learning philosophy. Discover how we help learners discover their voice and grow with purpose.";
 const PATH = "/about";
 
+const ROMAN_NUMERALS = ["I", "II", "III", "IV"];
+
+/** Coach profiles are incomplete; set to true once they are finalised. */
+const SHOW_COACHES = false;
+
 export const metadata = generatePageMetadata({
   title: TITLE,
   description: DESCRIPTION,
@@ -139,8 +144,13 @@ export default function About() {
             ].map((value, index) => (
               <Reveal key={value.title} index={index}>
                 <Card className="flex h-full flex-col">
-                  <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-full bg-orange/10">
-                    <div className="h-6 w-6 rounded-full bg-orange/20" />
+                  <div
+                    aria-hidden="true"
+                    className="mb-4 flex h-11 w-11 items-center justify-center rounded-full bg-orange"
+                  >
+                    <span className="font-serif text-base font-bold text-white">
+                      {ROMAN_NUMERALS[index]}
+                    </span>
                   </div>
                   <h3 className="mb-3 font-bold text-text-primary">
                     {value.title}
@@ -202,44 +212,46 @@ export default function About() {
       </Section>
 
       {/* Meet the Coaches Section */}
-      <Section padding="lg">
-        <Container>
-          <SectionHeading
-            title="Meet Our Coaches"
-            subtitle="Our coaches are passionate educators committed to supporting every learner's growth and development."
-          />
-
-          <div className="mt-12 grid gap-8 md:grid-cols-3">
-            <Reveal index={0}>
-              <CoachCard
-                name="Coach Alfred"
-                role="Founder & Lead Coach"
-                bio="Alfred brings years of experience in youth development and communication training. His passion is helping learners discover their unique voice and build genuine confidence."
-                specialisation="Leadership Development, Youth Empowerment"
-                image="/images/coaches/coach-alfred.webp"
-              />
-            </Reveal>
-            <Reveal index={1}>
-              <CoachCard
-                name="Coach Bryan"
-                role="Senior Coach"
-                bio="Bryan specialises in working with younger learners aged 4–7. He creates fun, engaging activities that help children build confidence through play and exploration."
-                specialisation="Early Childhood Development, Play-Based Learning"
-                image="/images/coaches/coach-bryan.webp"
-              />
-            </Reveal>
-            <Reveal index={2}>
-              <CoachCard
-                name="Coach Jun Yean"
-                role="Programme Coach"
-                bio="Jun Yean works with our older learners to develop advanced communication and leadership skills. He emphasises practical application and real-world scenarios."
-                specialisation="Teen Leadership, Critical Thinking"
-                image="/images/coaches/coach-jun-yean.webp"
-              />
-            </Reveal>
-          </div>
-        </Container>
-      </Section>
+      {SHOW_COACHES && (
+        <Section padding="lg">
+          <Container>
+            <SectionHeading
+              title="Meet Our Coaches"
+              subtitle="Our coaches are passionate educators committed to supporting every learner's growth and development."
+            />
+  
+            <div className="mt-12 grid gap-8 md:grid-cols-3">
+              <Reveal index={0}>
+                <CoachCard
+                  name="Coach Alfred"
+                  role="Founder & Lead Coach"
+                  bio="Alfred brings years of experience in youth development and communication training. His passion is helping learners discover their unique voice and build genuine confidence."
+                  specialisation="Leadership Development, Youth Empowerment"
+                  image="/images/coaches/coach-alfred.webp"
+                />
+              </Reveal>
+              <Reveal index={1}>
+                <CoachCard
+                  name="Coach Bryan"
+                  role="Senior Coach"
+                  bio="Bryan specialises in working with younger learners aged 4–7. He creates fun, engaging activities that help children build confidence through play and exploration."
+                  specialisation="Early Childhood Development, Play-Based Learning"
+                  image="/images/coaches/coach-bryan.webp"
+                />
+              </Reveal>
+              <Reveal index={2}>
+                <CoachCard
+                  name="Coach Jun Yean"
+                  role="Programme Coach"
+                  bio="Jun Yean works with our older learners to develop advanced communication and leadership skills. He emphasises practical application and real-world scenarios."
+                  specialisation="Teen Leadership, Critical Thinking"
+                  image="/images/coaches/coach-jun-yean.webp"
+                />
+              </Reveal>
+            </div>
+          </Container>
+        </Section>
+      )}
 
       {/* Why Choose Budding Voice Section */}
       <Section alternateBackground padding="lg">
