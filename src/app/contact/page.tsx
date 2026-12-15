@@ -1,5 +1,5 @@
-import { Mail, Phone, MessageCircle, Clock, Share2 } from "lucide-react";
-import { Container, Section, SectionHeading, Card, Badge, Reveal } from "@/components/ui";
+import { Mail, Phone, Clock, Share2, MapPin, type LucideIcon } from "lucide-react";
+import { Container, Section, SectionHeading, Card, Reveal } from "@/components/ui";
 import { HeroSection } from "@/components/hero";
 import { ContactForm } from "@/components/forms";
 import {
@@ -7,8 +7,9 @@ import {
   generateStructuredData,
   generateWebPageSchema,
 } from "@/lib/metadata";
+import { getWhatsAppUrl } from "@/lib/whatsapp";
 import { SITE_CONFIG } from "@/constants";
-import { CONTACT_INFO, CONTACT_TBC_LABEL } from "@/constants/contact";
+import { CONTACT_INFO } from "@/constants/contact";
 
 const TITLE = "Contact";
 const DESCRIPTION =
@@ -22,33 +23,66 @@ export const metadata = generatePageMetadata({
   image: `${SITE_CONFIG.url}${SITE_CONFIG.placeholderImage}`,
 });
 
-const contactDetails = [
+interface ContactLine {
+  text: string;
+  href?: string;
+  external?: boolean;
+}
+
+interface ContactDetail {
+  icon: LucideIcon;
+  label: string;
+  lines: ContactLine[];
+  note?: string;
+}
+
+const { whatsappNumber, phoneHref, email, operatingHours, social, location } =
+  CONTACT_INFO;
+
+const contactDetails: ContactDetail[] = [
   {
     icon: Phone,
-    label: "Phone",
-    value: CONTACT_INFO.phone,
+    label: "Call / WhatsApp",
+    lines: [
+      { text: whatsappNumber, href: phoneHref },
+      { text: "Chat with us on WhatsApp", href: getWhatsAppUrl(), external: true },
+    ],
   },
   {
     icon: Mail,
     label: "Email",
-    value: CONTACT_INFO.email,
-  },
-  {
-    icon: MessageCircle,
-    label: "WhatsApp",
-    value: CONTACT_INFO.whatsappNumber,
+    lines: [{ text: email, href: `mailto:${email}` }],
   },
   {
     icon: Clock,
     label: "Operating Hours",
-    value: CONTACT_INFO.operatingHours,
+    lines: [{ text: operatingHours.days }, { text: operatingHours.time }],
+    note: operatingHours.note,
   },
   {
     icon: Share2,
-    label: "Social",
-    value: CONTACT_INFO.social,
+    label: "Social Media",
+    lines: [
+      {
+        text: `Instagram: ${social.instagram.handle}`,
+        href: social.instagram.url,
+        external: true,
+      },
+      { text: `Facebook: ${social.facebook.name}` },
+    ],
+  },
+  {
+    icon: MapPin,
+    label: "Location",
+    lines: [
+      { text: "Open in Google Maps", href: location.googleMaps, external: true },
+      { text: "Open in Waze", href: location.waze, external: true },
+    ],
   },
 ];
+
+const LINK_CLASSES =
+  "rounded font-medium text-orange underline-offset-4 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-orange focus-visible:ring-offset-2";
 
 export default function ContactPage() {
   const schema = generateWebPageSchema(
@@ -96,10 +130,7 @@ export default function ContactPage() {
       {/* Contact Information Section */}
       <Section alternateBackground padding="lg">
         <Container>
-          <SectionHeading
-            title="Other Ways to Reach Us"
-            subtitle="Our contact details are being finalised. Check back soon, or use the enquiry form above in the meantime."
-          />
+          <SectionHeading title="Other Ways to Reach Us" />
 
           <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {contactDetails.map((detail, index) => (
@@ -111,14 +142,30 @@ export default function ContactPage() {
                   <h3 className="mb-2 font-bold text-text-primary">
                     {detail.label}
                   </h3>
-                  {detail.value ? (
-                    <p className="text-sm leading-relaxed text-text-secondary">
-                      {detail.value}
+                  <ul className="space-y-1 text-sm leading-relaxed text-text-secondary">
+                    {detail.lines.map((line) => (
+                      <li key={line.text}>
+                        {line.href ? (
+                          <a
+                            href={line.href}
+                            className={LINK_CLASSES}
+                            {...(line.external && {
+                              target: "_blank",
+                              rel: "noopener noreferrer",
+                            })}
+                          >
+                            {line.text}
+                          </a>
+                        ) : (
+                          line.text
+                        )}
+                      </li>
+                    ))}
+                  </ul>
+                  {detail.note && (
+                    <p className="mt-3 text-sm italic text-text-secondary">
+                      {detail.note}
                     </p>
-                  ) : (
-                    <Badge variant="secondary" size="sm" className="w-fit">
-                      {CONTACT_TBC_LABEL}
-                    </Badge>
                   )}
                 </Card>
               </Reveal>
