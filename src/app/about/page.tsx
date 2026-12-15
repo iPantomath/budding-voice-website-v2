@@ -15,6 +15,11 @@ const DESCRIPTION =
   "Learn about Budding Voice's mission, vision and learning philosophy. Discover how we help learners discover their voice and grow with purpose.";
 const PATH = "/about";
 
+const ROMAN_NUMERALS = ["I", "II", "III", "IV"];
+
+/** Coach profiles are incomplete; set to true once they are finalised. */
+const SHOW_COACHES = false;
+
 export const metadata = generatePageMetadata({
   title: TITLE,
   description: DESCRIPTION,
@@ -139,8 +144,13 @@ export default function About() {
             ].map((value, index) => (
               <Reveal key={value.title} index={index}>
                 <Card className="flex h-full flex-col">
-                  <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-full bg-orange/10">
-                    <div className="h-6 w-6 rounded-full bg-orange/20" />
+                  <div
+                    aria-hidden="true"
+                    className="mb-4 flex h-11 w-11 items-center justify-center rounded-full bg-orange"
+                  >
+                    <span className="font-serif text-base font-bold text-white">
+                      {ROMAN_NUMERALS[index]}
+                    </span>
                   </div>
                   <h3 className="mb-3 font-bold text-text-primary">
                     {value.title}
