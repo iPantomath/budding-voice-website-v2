@@ -1,2 +1,8 @@
-export { PhotoStrip } from "./PhotoStrip";
-export type { PhotoStripItem, PhotoStripProps } from "./PhotoStrip";
+export { MediaCollage } from "./MediaCollage";
+export type {
+  MediaCollageItem,
+  MediaCollageImageItem,
+  MediaCollageVideoItem,
+  MediaCollageLayout,
+  MediaCollageProps,
+} from "./MediaCollage";

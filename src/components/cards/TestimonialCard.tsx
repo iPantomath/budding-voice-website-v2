@@ -19,10 +19,8 @@ const TestimonialCard = React.forwardRef<HTMLDivElement, TestimonialCardProps>(
     return (
       <Card
         ref={ref}
-        className={cn(
-          "flex flex-col justify-between transition-all duration-300 hover:shadow-lg",
-          className
-        )}
+        hover={false}
+        className={cn("flex flex-col justify-between", className)}
       >
         <div className="mb-2 flex items-start justify-between gap-4">
           <span

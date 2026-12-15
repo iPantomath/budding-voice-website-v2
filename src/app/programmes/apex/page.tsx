@@ -74,8 +74,8 @@ export default function ApexPage() {
         primaryCTAText="Book a Trial Class"
         secondaryCTAText="WhatsApp Us"
         image={{
-          src: "/images/programmes/apex-showcase.webp",
-          alt: "A teenage Apex student speaking confidently at a showcase event",
+          src: "/images/programmes/apex-top.webp",
+          alt: "A teenage Apex student speaking confidently during a Budding Voice session",
         }}
       />
 
@@ -104,7 +104,7 @@ export default function ApexPage() {
         <Container>
           <div className="relative aspect-[16/9] w-full overflow-hidden rounded-2xl sm:aspect-[21/9]">
             <Image
-              src="/images/programmes/apex-presenting.webp"
+              src="/images/programmes/apex-middle-section.webp"
               alt="A teenage Apex student presenting in a classroom"
               fill
               sizes="100vw"

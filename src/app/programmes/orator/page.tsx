@@ -104,8 +104,8 @@ export default function OratorPage() {
         <Container>
           <div className="relative aspect-[16/9] w-full overflow-hidden rounded-2xl sm:aspect-[21/9]">
             <Image
-              src="/images/hero/homepage-hero.webp"
-              alt="Students raising hands to participate in a Budding Voice classroom activity"
+              src="/images/programmes/orator-middle-section.webp"
+              alt="Orator students working together on a hands-on activity with a Budding Voice coach"
               fill
               sizes="100vw"
               className="object-cover"
@@ -143,9 +143,9 @@ export default function OratorPage() {
               },
               {
                 label: "Showcase",
-                value: "Celebration Presentation",
+                value: "Celebration Day",
                 description:
-                  "Children present to parents and the community, demonstrating all they've learned.",
+                  "Children present to parents and the speakers community, demonstrating all they've learned.",
               },
             ].map((item, index) => (
               <Reveal key={item.label} index={index}>
