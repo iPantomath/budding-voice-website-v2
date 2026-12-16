@@ -51,9 +51,6 @@ export const metadata: Metadata = {
     description:
       "Budding Voice is a Communication & Leadership Centre helping students discover their voice, build confidence, and grow with purpose.",
   },
-  icons: {
-    icon: "/favicon.ico",
-  },
   robots: {
     index: true,
     follow: true,
